@@ -37,7 +37,7 @@ pub(super) fn row_section_label(sec: &Section, enabled: bool) -> Option<&str> {
 pub const SCROLL_KEY: &str = "nav-sessions-scroll";
 const SHELF_SCROLL_KEY: &str = "nav-running-shelf-scroll";
 
-const SECTION_HEAD: TextStyle = TextStyle::new(12.0, 500.0).lh(16.0);
+const SECTION_HEAD: TextStyle = TextStyle::new(13.0, 530.0).lh(16.0);
 const COMPACT_EST: f32 = 30.0;
 const DETAILED_EST: f32 = 46.0;
 
@@ -561,14 +561,14 @@ pub fn view(s: &App, p: &Pal) -> El {
     // 2 pt right padding centres the 24 pt options button 14 pt from the edge, on the rows' status
     // column (a 16 pt slot inside ROW_END_PAD's 6 pt).
     let bar = row().key("nav-sessions-bar").w_full().h(28.0).mt(10.0).mb(4.0).pl(8.0).pr(2.0).center_y().justify_between();
-    let bar = bar.child(text(t!("navigation.section.recent")).font(SECTION_HEAD).color(p.faint)).children(opencode_feature_settings::new_navigation::options_available().then(|| customize::button(s, p)));
+    let bar = bar.child(text(t!("navigation.section.recent")).font(SECTION_HEAD).color(p.muted)).children(opencode_feature_settings::new_navigation::options_available().then(|| customize::button(s, p)));
 
     // Pinned sessions sit above the Recent bar under their own title, apart from the scrolling
     // list. The block is a growth stack that stays mounted, so the first pin opens it (title
     // included) and the last one closes it on the rows' springs while the bar and list slide.
     let pinned_rows = list_view.pinned_idx.map(|idx| {
         let rows = render_section_rows(s, p, &list_view.sections[idx], layout.as_ref(), &input.servers, row_actions);
-        let title = row().key("nav-pinned-bar").w_full().h(28.0).mt(10.0).mb(4.0).px(8.0).center_y().child(text(t!("navigation.section.pinned")).font(SECTION_HEAD).color(p.faint));
+        let title = row().key("nav-pinned-bar").w_full().h(28.0).mt(10.0).mb(4.0).px(8.0).center_y().child(text(t!("navigation.section.pinned")).font(SECTION_HEAD).color(p.muted));
         col().key("nav-pinned-rows").w_full().child(title).child(rows)
     });
     let pinned = col().key("nav-pinned").w_full().growth(GrowthSpec::default()).children(pinned_rows);

@@ -57,9 +57,11 @@ fn render_draft_row_inner(s: &App, p: &Pal, uid: &str, id: &str, title: String, 
         } else {
             icon(&ic::EDIT, 14.0).color(p.icon_muted)
         };
+        // Classic Electron sidebar draft rows match session rows: medium weight, text-faint idle and
+        // text-base selected (DraftTabItem tab-link). New navigation makes idle rows regular.
         let label = |title| text(title)
-            .font(if selected { UI_MED } else { UI })
-            .color(p.text)
+            .font(if enabled && !selected { UI } else { UI_MED })
+            .color(if enabled || selected { p.text } else { p.faint })
             .grow(1.0)
             .shrink()
             .min_w(0.0)

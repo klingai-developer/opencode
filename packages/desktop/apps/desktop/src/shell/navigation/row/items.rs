@@ -166,7 +166,7 @@ impl LayoutCtx<'_> {
                 out.push(if self.fade > 0.0 { title.truncate_fade_width(self.fade / 13.0) } else { title.truncate() });
             }
             RowItem::Title => out.push(
-                text(self.title.to_owned()).font(if sr.selected { UI_MED } else { UI }).color(if self.highlighted && !sr.archived { p.text } else { p.faint })
+                text(self.title.to_owned()).font(UI_MED).color(if self.highlighted && !sr.archived { p.text } else { p.faint })
                     .grow(1.0).shrink().min_w(0.0).truncate().dir(rune::Direction::Auto),
             ),
             RowItem::Time if enabled => {

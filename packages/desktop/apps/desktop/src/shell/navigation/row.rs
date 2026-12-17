@@ -402,7 +402,9 @@ fn render_session_row(
         let highlighted = sr.selected || multi_selected;
         let make_title = |hovered: bool| {
             let label = text(title.clone())
-                .font(if sr.selected { UI_MED } else { UI })
+                // Classic Electron sidebar rows are medium weight in both states, with only the color
+                // changing on selection (tab-nav.tsx tab-link); New navigation makes idle rows regular.
+                .font(if enabled && !sr.selected { UI } else { UI_MED })
                 .color(if enabled || highlighted && !sr.archived { p.text } else { p.faint })
                 .grow(1.0)
                 .shrink()

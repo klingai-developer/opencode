@@ -53,7 +53,7 @@ pub(super) fn has_options(s: &App, sec: &Section) -> bool {
 
 pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section) -> El {
     let enabled = s.settings.new_navigation.enabled;
-    let font = if enabled { rune::TextStyle::new(13.0, 530.0).lh(16.0) } else { SECTION_HEAD };
+    let font = SECTION_HEAD;
     // Group ids are "group:{group}"; groups::finish_rename restores focus to this exact key.
     let hdr_key = format!("nav-sec-hdr-{}", sec.id);
     let Some(heading) = &sec.heading else {
@@ -168,12 +168,16 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section) -> El {
             HiddenMark::Unread => el().size(7.0, 7.0).radius(3.5).fill(p.bg_accent),
             HiddenMark::Working => ring(),
         });
-        let title_el = text(label.clone()).font(font).color(p.faint).shrink().min_w(0.0).truncate();
+        // Classic Electron sidebar headings (SectionHeader / GroupHeader) are medium weight in text-muted;
+        // New navigation headings use text-faint, matching packages/app/src/shell/navigation/list.tsx.
+        let title_color = if enabled { p.faint } else { p.muted };
+        let title_el = text(label.clone()).font(font).color(title_color).shrink().min_w(0.0).truncate();
         let title_el = if enabled && sec.collapsible { title_el.group_color(p.text) } else { title_el };
         // Production keeps its count in place of the disclosure triangle.
         let collapsed_count = (!enabled && sec.collapsible && sec.collapsed).then(|| {
             el().key("count").w(24.0).center().child(
-                text((sec.hidden_sessions.len() + sec.rows.len()).to_string()).font(font).color(p.faint),
+                // Classic group counts render in text-faint with normal weight (GroupHeader count).
+                text((sec.hidden_sessions.len() + sec.rows.len()).to_string()).font(crate::view::UI).color(p.faint),
             )
         });
         let title_el = if has_leading { title_el.ml(4.0) } else { title_el };
