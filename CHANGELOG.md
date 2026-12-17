@@ -2,6 +2,65 @@
 
 Release notes for OpenCode V2, newest first.
 
+## v2.6.2 — 2026-12-17
+
+### Highlights
+
+- **Home is back**: Home returns to the Desktop sidebar and titlebar, listing every project's sessions by day, grouped by server, with `Alt+Home` / `Cmd+B` to open it. Settings now lives on Home instead of the sidebar and titlebar. ([#72242](https://github.com/anomalyco/opencode/pull/72242))
+- **Web UI auth and crash fixes**: Send same-origin credentials for reverse-proxy auth, guard startup Wasm warm-up, and fix a Firefox subagent crash. ([#72181](https://github.com/anomalyco/opencode/pull/72181), [#72165](https://github.com/anomalyco/opencode/pull/72165), [#72160](https://github.com/anomalyco/opencode/pull/72160))
+- **Wayland and Linux browser fixes**: Remember Wayland window size, maximized, and fullscreen state, and start the browser engine under `umask 0002`. ([#72136](https://github.com/anomalyco/opencode/pull/72136), [#72201](https://github.com/anomalyco/opencode/pull/72201))
+- **macOS accents and custom themes**: Restore the macOS press-and-hold accent picker and load custom desktop theme JSON files from config folders. ([#72227](https://github.com/anomalyco/opencode/pull/72227), [#72167](https://github.com/anomalyco/opencode/pull/72167))
+- **Taskbar badge and browser dialogs**: Exclude archived sessions from unread badges and fix delayed typing in browser Basic Auth and JS prompts. ([#72139](https://github.com/anomalyco/opencode/pull/72139), [#72200](https://github.com/anomalyco/opencode/pull/72200), [#72212](https://github.com/anomalyco/opencode/pull/72212), [#72186](https://github.com/anomalyco/opencode/pull/72186))
+- **Restored experimental features**: Re-enable **MCP Apps** and the **New navigation** toggle (off by default in stable) under **Settings → Experimental**. ([#72076](https://github.com/anomalyco/opencode/pull/72076), [#72118](https://github.com/anomalyco/opencode/pull/72118))
+
+### Core
+
+#### Bug fixes
+
+- Use the configured `shell` for persistent terminals opened from Desktop instead of always falling back to `$SHELL`. ([#72231](https://github.com/anomalyco/opencode/pull/72231))
+- Clarify the `watch` tool description: re-watching the same target updates the existing watch, and `unattended` applies to it immediately. ([#72000](https://github.com/anomalyco/opencode/pull/72000))
+- Keep the `/goal` reminder prompt prefix stable after compaction to preserve prompt caching. ([#72057](https://github.com/anomalyco/opencode/pull/72057))
+- Skip unnecessary git snapshots on metadata-only revert stages, removing a 1–1.4 s delay when stopping an unanswered prompt. ([#72170](https://github.com/anomalyco/opencode/pull/72170))
+
+### TUI
+
+#### Improvements
+
+- Add `Ctrl+Shift+P` and `Super+K` as secondary shortcuts for the command palette. ([#72194](https://github.com/anomalyco/opencode/pull/72194))
+- Bind `Super+Alt+[` and `Super+Alt+]` to step between user messages. ([#72197](https://github.com/anomalyco/opencode/pull/72197))
+
+### Desktop
+
+#### Improvements
+
+- Bring back **Home** in the sidebar (side tabs and sessions layouts) and the titlebar (top tabs): every server's projects with all their sessions by day, grouped by server when more than one is connected, and click a server to focus it. `Alt+Home` and `Cmd+B` open Home again instead of the search dialog. Settings moves from the sidebar and titlebar to Home (`Cmd+,` still opens it). ([#72242](https://github.com/anomalyco/opencode/pull/72242))
+- Restore experimental **MCP Apps** (`io.modelcontextprotocol/ui`) frontend support in Desktop behind the existing `mcp_apps` flag. ([#72076](https://github.com/anomalyco/opencode/pull/72076))
+- Restore the **New navigation** toggle under **Settings → Experimental** (defaults off on beta and stable, on for local and dev builds). ([#72118](https://github.com/anomalyco/opencode/pull/72118))
+- Add a **Record keys** toggle in **Settings → Shortcuts** to search keybindings by pressing a key combination. ([#72185](https://github.com/anomalyco/opencode/pull/72185))
+- Add `Cmd+Shift+[` and `Cmd+Shift+]` as default macOS shortcuts for cycling between tabs. ([#72183](https://github.com/anomalyco/opencode/pull/72183))
+- Add a **Search recently closed** shortcut (`Ctrl+H` on Windows and Linux; unbound by default on macOS). ([#72184](https://github.com/anomalyco/opencode/pull/72184))
+
+#### Bug fixes
+
+- Send same-origin credentials on Web UI fetches so session-cookie forward-auth and HTTP Basic reverse proxies keep working. ([#72181](https://github.com/anomalyco/opencode/pull/72181))
+- Guard WebAssembly startup warm-up workers against headless Chromium and crash loops. ([#72165](https://github.com/anomalyco/opencode/pull/72165))
+- Fix a Web UI crash in Firefox when creating a subagent by isolating paint-keep state across paint walks. ([#72160](https://github.com/anomalyco/opencode/pull/72160))
+- Persist window size, maximized, and fullscreen state across restarts on Linux Wayland, including the pop-out Settings window and reopened windows. ([#72136](https://github.com/anomalyco/opencode/pull/72136))
+- Allow Linux built-in browser engine startup when an IPC socket ancestor directory is group-writable (`0775`) and owned by the user's primary group (default `umask 0002`). ([#72201](https://github.com/anomalyco/opencode/pull/72201))
+- Restore the macOS press-and-hold accent picker, parse single-line `\[...\]` display math, keep inline math opaque to emphasis/strikethrough, and omit absent trailing Markdown table cells. ([#72227](https://github.com/anomalyco/opencode/pull/72227))
+- Render keystrokes immediately in the built-in browser's HTTP Basic Auth dialog, JS `prompt()` input, and "stop dialogs" checkbox. ([#72186](https://github.com/anomalyco/opencode/pull/72186))
+- Display the full command, script or prompt text, input arguments, and resources when approving an automation in the permission prompt. ([#72214](https://github.com/anomalyco/opencode/pull/72214))
+- Exclude archived sessions from taskbar and dock unread badges, resolve unread state on the root session, require loaded session info for manual unread, and share `session_unread` with the badge summary. ([#72139](https://github.com/anomalyco/opencode/pull/72139), [#72200](https://github.com/anomalyco/opencode/pull/72200), [#72212](https://github.com/anomalyco/opencode/pull/72212))
+- Re-render the Files Markdown preview once off-thread math rendering finishes instead of leaving raw LaTeX visible. ([#72209](https://github.com/anomalyco/opencode/pull/72209))
+- Eliminate the ~28 px upward transcript bounce when a turn hands off from **Working** to **Thinking** while pinned to the bottom. ([#72156](https://github.com/anomalyco/opencode/pull/72156))
+- Fix **… → Copy path** in the built-in file preview toolbar when connected to a remote server. ([#72173](https://github.com/anomalyco/opencode/pull/72173))
+- Discover and load custom desktop theme JSON files from `$OPENCODE_CONFIG_DIR/themes` (or XDG/`~/.config/opencode/themes`) and the active project's `.opencode/themes`. ([#72167](https://github.com/anomalyco/opencode/pull/72167))
+- Preserve migrated V1 projects on boot. ([#72171](https://github.com/anomalyco/opencode/pull/72171))
+- Avoid quadratic string truncation on browser MCP results such as `browser_evaluate`. ([#71979](https://github.com/anomalyco/opencode/pull/71979))
+- Localize **Context** panel labels, tooltips, and charts across all 62 locales. ([#72235](https://github.com/anomalyco/opencode/pull/72235))
+- Update the embedded Rune runtime with Wayland `BTN_SIDE`/`BTN_EXTRA` Back and Forward navigation, fast-fail on Linux portal crash, macOS open-panel checkbox disclosure, Windows file-dialog `SetFolder` fallback, AVIF header validation, and fractional-scale text fill drift fixes. ([#72210](https://github.com/anomalyco/opencode/pull/72210))
+- Fix a macOS launch crash on GPUs whose Metal driver lacks `MTLSharedEvent`. ([#72254](https://github.com/anomalyco/opencode/pull/72254))
+
 ## v2.6.1 — 2026-12-17
 
 ### Highlights
