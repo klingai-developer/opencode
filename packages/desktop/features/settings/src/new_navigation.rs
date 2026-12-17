@@ -139,6 +139,20 @@ impl RowAction {
     }
 }
 
+/// Menu id of the row-action picker's `None` choice: clears every hover action.
+pub const ROW_ACTION_NONE: &str = "none";
+
+/// Applies one pick from the row-action menu: `None` clears every action, a known action toggles
+/// it, and an unknown id leaves the list unchanged.
+pub fn pick_row_action(list: &[RowAction], picked: &str, enabled: bool) -> Option<Vec<RowAction>> {
+    if picked == ROW_ACTION_NONE {
+        return Some(Vec::new());
+    }
+    let action = RowAction::parse(picked)?;
+    let on = !list.contains(&action);
+    Some(toggle_row_action_for(list, action, on, enabled))
+}
+
 /// Normalizes row actions to canonical enabled order, deduplicated (`settings/model.tsx:420`).
 pub fn normalize_row_actions(actions: &[RowAction]) -> Vec<RowAction> {
     RowAction::CANONICAL.into_iter().filter(|a| actions.contains(a)).collect()

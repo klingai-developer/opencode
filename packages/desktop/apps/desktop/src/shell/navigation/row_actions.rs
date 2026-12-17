@@ -54,6 +54,9 @@ impl ArchiveAction {
 fn visible_actions<'a>(sr: &'a SessionRow, actions: &'a [RowAction], enabled: bool) -> impl Iterator<Item = RowAction> + 'a {
     let order = if enabled { &RowAction::CANONICAL[..] } else { actions };
     order.iter().copied().filter(move |&act| {
+        if actions.is_empty() {
+            return false;
+        }
         if enabled && !actions.contains(&act) && !(sr.pinned && act == RowAction::Pin) {
             return false;
         }
